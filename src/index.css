@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-solana-dark text-white font-sans;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-solana-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-solana-muted;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-solana-card border border-solana-border rounded-2xl p-6;
+  }
+
+  .card-hover {
+    @apply card hover:border-solana-purple/50 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-solana-purple to-solana-green text-white font-semibold 
+           px-6 py-3 rounded-xl hover:opacity-90 transition-all duration-200 
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-solana-card border border-solana-border text-white font-medium 
+           px-4 py-2 rounded-xl hover:border-solana-purple/50 transition-all duration-200;
+  }
+
+  .stat-value {
+    @apply text-2xl md:text-3xl font-bold font-mono tracking-tight;
+  }
+
+  .stat-label {
+    @apply text-solana-muted text-sm font-medium uppercase tracking-wider;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-green-500/20 text-green-400;
+  }
+
+  .badge-red {
+    @apply badge bg-red-500/20 text-red-400;
+  }
+
+  .badge-purple {
+    @apply badge bg-solana-purple/20 text-solana-purple;
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 40px rgba(153, 69, 255, 0.15);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 40px rgba(20, 241, 149, 0.15);
+  }
+}
+
+/* Wallet adapter button overrides */
+.wallet-adapter-button {
+  @apply !bg-gradient-to-r !from-solana-purple !to-solana-green !rounded-xl !font-semibold;
+}
+
+.wallet-adapter-modal-wrapper {
+  @apply !bg-solana-card !border !border-solana-border;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(153, 69, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(20, 241, 149, 0.3);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1A1530 25%, #2D2650 50%, #1A1530 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  @apply rounded-lg;
+}
